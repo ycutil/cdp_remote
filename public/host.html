@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Brave Stream Host</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body class="controls host-page">
+    <main class="host-shell">
+      <section class="host-panel">
+        <h1>Brave Stream Host</h1>
+        <p>이 Mac에서 Hordes.io가 열린 Brave 탭을 선택해 공유하세요.</p>
+        <input id="token" class="token-input" type="password" autocomplete="off" placeholder="token">
+        <select id="profile" class="profile-select" aria-label="stream profile">
+          <option value="multi">Multi</option>
+          <option value="fast">Fast</option>
+          <option value="balanced">Balanced</option>
+          <option value="game">Game</option>
+          <option value="sharp">Sharp</option>
+        </select>
+        <button id="start" type="button" class="primary">Start sharing</button>
+        <button id="stop" type="button">Stop</button>
+        <div id="status" class="status host-status">Idle</div>
+      </section>
+    </main>
+    <script type="module" src="/host.js"></script>
+  </body>
+</html>

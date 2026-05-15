@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Brave Control</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="toolbar">
+        <div class="brand">Brave Control</div>
+        <input id="token" class="token-input" type="password" autocomplete="off" placeholder="token">
+        <button id="connect" type="button">Connect</button>
+        <input id="url" class="url-input" type="text" autocomplete="off" spellcheck="false" placeholder="https://example.com">
+        <button id="go" type="button">Go</button>
+        <button id="reload" type="button">Reload</button>
+        <button id="fullscreen" type="button">Fullscreen</button>
+        <div id="status" class="status">Idle</div>
+      </header>
+      <section id="stage" class="stage">
+        <video id="screen-video" autoplay playsinline muted></video>
+        <canvas id="screen" width="1280" height="720" tabindex="0" aria-label="Remote Brave tab"></canvas>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

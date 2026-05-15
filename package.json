@@ -1,0 +1,15 @@
+{
+  "name": "brave-remote",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/brave-only-gateway.mjs",
+    "dashboard": "node server/dashboard-server.mjs",
+    "reset:viewport": "node server/reset-brave-viewport.mjs",
+    "check": "node --check server/brave-only-gateway.mjs && node --check server/dashboard-server.mjs && node --check server/reset-brave-viewport.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

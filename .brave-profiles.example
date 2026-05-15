@@ -1,0 +1,13 @@
+# Extra Brave profiles managed by dashboard.
+# The current default profile remains configured by .env.
+# name|cdp_port|gateway_port|proxy|start_url
+#
+# proxy examples:
+# - direct
+# - http://127.0.0.1:8080
+# - socks5://127.0.0.1:1080
+#
+# username/password proxy URLs may not work reliably with Chromium flags.
+# Prefer IP-authenticated proxies or a local proxy forwarder for auth.
+hordes-alt1|9223|8788|direct|https://hordes.io
+hordes-alt2|9224|8789|direct|https://hordes.io
