@@ -376,8 +376,17 @@ async function dashboardState(req) {
 }
 
 async function runScript(scriptName, args = []) {
-  const scriptPath = path.join(rootDir, "scripts", scriptName);
-  const { stdout, stderr } = await execFileAsync(scriptPath, args, {
+  const isWindows = process.platform === "win32";
+  const platformScriptName = isWindows
+    ? scriptName.replace(/\.sh$/i, ".ps1")
+    : scriptName;
+  const scriptPath = path.join(rootDir, "scripts", platformScriptName);
+  const command = isWindows ? "powershell.exe" : scriptPath;
+  const commandArgs = isWindows
+    ? ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", scriptPath, ...args]
+    : args;
+
+  const { stdout, stderr } = await execFileAsync(command, commandArgs, {
     cwd: rootDir,
     timeout: 45000,
     maxBuffer: 1024 * 1024,

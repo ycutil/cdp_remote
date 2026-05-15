@@ -306,6 +306,35 @@ Brave를 별도 프로필로 실행합니다.
 cp .env.example .env
 ```
 
+## Windows
+
+Windows에서는 대시보드를 직접 실행하고, 대시보드 버튼으로 Brave와 게이트웨이를 시작합니다.
+
+```powershell
+git clone https://github.com/ycutil/cdp_remote.git
+cd cdp_remote
+copy .env.example .env
+copy .brave-profiles.example .brave-profiles
+node server/dashboard-server.mjs
+```
+
+대시보드가 `0.0.0.0` 주소를 출력해도 접속은 아래처럼 합니다.
+
+```text
+http://127.0.0.1:8790/dashboard.html?token=<token>
+```
+
+대시보드에 `default`, `hordes-alt1`, `hordes-alt2` 세 개가 보이는 것은 정상입니다. `default`는 `.env`의 기본 프로필이고, 나머지 둘은 `.brave-profiles.example`에서 복사된 관리 프로필입니다. 한 개만 쓰려면 `.brave-profiles`에서 `hordes-alt1`, `hordes-alt2` 줄을 지우면 됩니다.
+
+Windows에서 외부 PC가 접속하게 하려면 `.env`에서 게이트웨이를 외부 바인딩으로 바꿉니다.
+
+```env
+BRAVE_GATEWAY_HOST=0.0.0.0
+BRAVE_DASHBOARD_HOST=0.0.0.0
+```
+
+그 다음 Windows 방화벽과 공유기에서 필요한 포트를 엽니다. CDP 포트 `9222`는 외부에 열지 마세요.
+
 ## 4. 외부 기기에서 CDP 접속하기
 
 원격 기기에서 아래처럼 SSH 터널을 엽니다.
